@@ -1,0 +1,60 @@
+Step 1:
+Q1: How many data samples are included in the dataset?
+Answer: 100 - Train = 80, Test = 20
+
+Q2: Which problem will this dataset try to address? 
+Answer: Binary Mask Segmentation of blood vessels in medical eye images 
+            Specifically, construct a binary mask that isolates vessels.
+
+Q3: What is the dimension ranging in the dataset? 
+Answer: All images are HxW = 512x512, number of channels vary.
+            Input image - 3 channels (RGB), 
+            Segmentation binary mask  - 1 channel (Black and White)
+
+Q4: Does the dataset have any missing information? E.g., missing features. 
+Answer: None
+
+Q5: What is the label of this dataset? 
+Answer: Binary mask of blood vessels. At a pixel level: 1 or 0 for vessel pixel or not.
+
+Q6: How many percent of data will you use for training, validation and testing? 
+Answer: Dataset came pre split into 80% Training and 20% Testing. 
+        Validation is omitted in favor of using Testing as both test and validation,
+            this is because there are very few data samples to begin with, we don't want to 
+            reduce the amount of training data.
+
+Q7: What kind of data pre-processing will you use for your training dataset?
+Answer: Pillow library used for loading and conversion of images into correct channel space (RGB, BW).
+
+
+Step 3:
+Q1: Which loss function are you going to use to train your model?
+Answer: Binary Cross Entropy loss. Specifically, "BCEwithLogitloss" which includes a Sigmoid layer
+        and accepts logits.
+
+Step 4:
+Q1: Report the optimization you selected and explain the reason for using the optimizer.
+Answer: I use the AdamW optimizer. I chose this optimizer as it was the most often suggested when 
+        researching UNet implementation.
+
+Step 5:
+Q1: Based on your training experience, which model gives the best performance (accuracy)? 
+Answer: Three level UNet architecture with Batch Normalization and High Learning rate
+        (lr = 1e-3) - Accuracy = 96.77%
+
+Q2: Have you experienced different learning rates? 
+Answer: Yes, I used both the originally implemented 3e-4 as well as a higher lr 1e-3 to see if it would allow the model 
+        to train mode effectivly.
+
+        The Higher lr seemed to help all models except the 4 level UNets 
+        (with and without batchnorm)
+
+Q3: How do you avoid overfit your model and underfit your model?
+Answer: Testing loss is checked at each epoch and the model with the lowest testing loss  
+        is the one saved for inference. Insures we keep the model with the best generalisation 
+        and avoids overfitting in the final model.
+
+        The model has enough data and computation power to avoid underfitting entirely without any extra
+        augmentation required.
+
+
